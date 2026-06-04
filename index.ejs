@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>NN Chat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>NN Chat</h1>
+
+  <form action="/posts" method="post">
+    <input type="text" name="userName" placeholder="名前">
+    <input type="text" name="content" placeholder="メッセージを入力">
+    <button type="submit">投稿</button>
+  </form>
+<hr>
+
+<ul>
+  <% posts.forEach(function(post) { %>
+    <li>
+      <div class="message">
+        <div class="name">
+          <%= post.userName %>
+        </div>
+
+        <div class="bubble">
+          <%= post.content %>
+        </div>
+
+        <div class="time">
+          <%= post.createdAt.toLocaleString('ja-JP') %>
+        </div>
+
+        <form action="/posts/delete" method="post">
+          <input type="hidden" name="id" value="<%= post.id %>">
+          <button type="submit">削除</button>
+        </form>
+      </div>
+    </li>
+  <% }); %>
+</ul>
+
+</body>
+</html>
